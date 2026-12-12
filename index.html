@@ -909,11 +909,6 @@ h1::before {
     [ tap ]
   </div>
 
-
- <div class="session-copied" id="sessionCopied">
-    Discord username copied: aizt.net
-  </div>
-
   <div class="container">
       <div class="header" id="headerText">
           <h1>aizt</h1>
@@ -928,10 +923,10 @@ h1::before {
               <img src="images/tg.png" alt="Signal" class="icon">
               <span class="label">Telegram</span>
           </a>
-          <div class="messaging-app session" title="Discord: aizt.net" data-session-id="aizt.net">
+          <a href="https://discord.com/users/1534597797888786655" class="messaging-app session" title="Discord: aizt.net" target="_blank" rel="noopener noreferrer">
               <img src="images/ds.png" alt="Discord" class="icon">
               <span class="label">Discord</span>
-          </div>
+          </a>
       </div>
 
       <div class="music-player" id="musicPlayer">
@@ -1276,21 +1271,6 @@ h1::before {
         console.log("%caizt exited fullscreen", "background:#585b70; color: #cdd6f4; font-size: 16px; font-weight: bold;");
       }
     }
-
-    const sessionApp = document.querySelector('.messaging-app.session');
-    const sessionCopied = document.getElementById('sessionCopied');
-
-    sessionApp.addEventListener('click', () => {
-      const sessionId = sessionApp.getAttribute('data-session-id');
-      navigator.clipboard.writeText(sessionId).then(() => {
-        sessionCopied.classList.add('show');
-        setTimeout(() => {
-          sessionCopied.classList.remove('show');
-        }, 2000);
-      }).catch(err => {
-        console.error('Failed to copy: ', err);
-      });
-    });
 
     class MusicPlayer {
       constructor() {
